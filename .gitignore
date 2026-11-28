@@ -1,0 +1,5 @@
+# macOS
+.DS_Store
+
+# Scan run outputs (logs, results) - kept local, not pushed
+runs/
