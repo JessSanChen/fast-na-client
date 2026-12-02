@@ -1,0 +1,24 @@
+{
+    "request_id": "171b54e9-0019-4667-9133-51949babfc1c",
+    "status": "complete",
+    "results": {
+        "error_message": "",
+        "query_summaries": [
+            {
+                "cluster_match_regions": [],
+                "error_message": "",
+                "query_id": "gfp_backtranslated",
+                "status": "no match"
+            },
+            {
+                "cluster_match_regions": [],
+                "error_message": "",
+                "query_id": "random_1000_seed20261128",
+                "status": "no match"
+            }
+        ],
+        "rule_set_version": "manifest-20260702.txt",
+        "software_version": "4.10.1",
+        "status": "completed"
+    }
+}

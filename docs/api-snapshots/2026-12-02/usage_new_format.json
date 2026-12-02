@@ -1,0 +1,16 @@
+{
+    "plan": "Basic",
+    "scans": {},
+    "sequences": {
+        "weekly": {
+            "limit": 50,
+            "used": 2,
+            "reset_at": "2026-12-06T00:00:00+00:00"
+        }
+    },
+    "bases": {
+        "per-request": {
+            "limit": 2000
+        }
+    }
+}
