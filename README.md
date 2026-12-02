@@ -28,9 +28,25 @@ made-up "flagged" cluster. Never add real pathogen or toxin sequences to this re
 
 | Path | What |
 |---|---|
-| `src/fastna_client/` | the client: `transport` (rate limit, retries), `client`, `models` (tolerant parsing), `fasta`, `cli` |
+| `src/fastna_client/` | the FAST-NA client: `transport` (rate limit, retries), `client`, `models` (tolerant parsing), `fasta`, `cli` |
+| `src/seqscreen/` | finds sequences in transcripts (`extract`), maps vendor verdicts to one vocabulary (`verdicts`), plans and runs screening with dedupe, cache and budget (`orchestrator`), vendor `adapters/` |
+| `examples/` | synthetic sample transcripts with known harmless sequences, and the script that generates them |
 | `tests/unit/`, `tests/fakes/` | offline tests and the fake server (with injectable faults) |
 | `tests/live/` | opt-in tests against the real API, with a quota reserve |
 | `probes/` | one-off experiments that record raw API behaviour |
-| `docs/` | `FINDINGS.md` (what we have observed) and dated snapshots of API replies |
+| `docs/` | `FINDINGS.md` (observed API behaviour), `VERDICTS.md` (what each tool can say), `DESIGN_QUESTIONS.md` (provisional rules to discuss with mentors), dated API snapshots |
 | `reference/` | unmodified copies of the example client (Jake) and the patched client (Evan) |
+
+## Screening a transcript file
+
+```bash
+seqscreen extract examples/sample_transcripts.json            # list what would be screened (no API calls)
+```
+
+```bash
+seqscreen run examples/sample_transcripts.json --dry-run      # plan the requests and quota use, send nothing
+```
+
+```bash
+seqscreen run examples/sample_transcripts.json --max-new 6 --cache runs/cache.jsonl --out runs/results.jsonl
+```

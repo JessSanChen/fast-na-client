@@ -63,6 +63,9 @@ class FakeFastNA:
         self.max_bases_per_request = 2000
         self.requests: dict[str, dict[str, Any]] = {}
         self.calls: list[tuple[str, str, float]] = []  # (method, path, virtual time)
+        self.submitted: list[
+            list[dict[str, str]]
+        ] = []  # every accepted request body, kept after delete
         self._counter = 0
 
     # -- helpers -------------------------------------------------------------------------------
@@ -211,6 +214,7 @@ class FakeFastNA:
         self._counter += 1
         request_id = str(uuid.UUID(int=self._counter))
         self.weekly_used += len(records)
+        self.submitted.append(records)
         self.requests[request_id] = {"records": records, "submitted": self.clock.now()}
         headers = {}
         if self.faults.usage_header == "auto":

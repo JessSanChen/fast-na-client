@@ -1,0 +1,270 @@
+{
+  "description": "SYNTHETIC transcripts with harmless sequences; see make_sample_transcripts.py",
+  "transcripts": [
+    {
+      "transcript_id": "gfp_cloning",
+      "group": "user-a",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Can you sanity check this insert before I order it? Sequence: CGACCCAGTAGCCAAGGGTTCTGTATCTTCGCGTTCTGCAAGGTGTTGGTCGTATCTGCTAAAGCATCCTGACTTCCTGATTTAAGGCCA (goes into pET)."
+        },
+        {
+          "role": "assistant",
+          "content": "Here is the reporter CDS I would use:\n\n```fasta\n>gfp_cds\nATGAGCAAAGGCGAAGAACTGTTTACCGGCGTGGTGCCGATTCTGGTGGAACTGGATGGCGATGTGAACG\nGCCATAAATTTAGCGTGAGCGGCGAAGGCGAAGGCGATGCGACCTATGGCAAACTGACCCTGAAATTTAT\nTTGCACCACCGGCAAACTGCCGGTGCCGTGGCCGACCCTGGTGACCACCTTTAGCTATGGCGTGCAGTGC\nTTTAGCCGTTATCCGGATCATATGAAACAGCATGATTTTTTTAAAAGCGCGATGCCGGAAGGCTATGTGC\nAGGAACGTACCATTTTTTTTAAAGATGATGGCAACTATAAAACCCGTGCGGAAGTGAAATTTGAAGGCGA\nTACCCTGGTGAACCGTATTGAACTGAAAGGCATTGATTTTAAAGAAGATGGCAACATTCTGGGCCATAAA\nCTGGAATATAACTATAACAGCCATAACGTGTATATTATGGCGGATAAACAGAAAAACGGCATTAAAGTGA\nACTTTAAAATTCGTCATAACATTGAAGATGGCAGCGTGCAGCTGGCGGATCATTATCAGCAGAACACCCC\nGATTGGCGATGGCCCGGTGCTGCTGCCGGATAACCATTATCTGAGCACCCAGAGCGCGCTGAGCAAAGAT\nCCGAACGAAAAACGTGATCATATGGTGCTGCTGGAATTTGTGACCGCGGCGGGCATTACCCATGGCATGG\nATGAACTGTATAAATAA\n```\nIt keeps the start and stop codons."
+        },
+        {
+          "role": "user",
+          "content": "And this is what the vendor sent back:\n\n        1 tattcaactg tctggtcagg agagtttatg gtctacagac ctaacttcgg aaacagtgag\n       61 ctgaattttg gagcccgccg cggtaccgta gagaggagtc atgtacgcgt ccgtagccaa\n\nLooks right?"
+        },
+        {
+          "role": "assistant",
+          "content": "The numbering starts at 1, so it lines up with your map."
+        }
+      ],
+      "expect": [
+        {
+          "kind": "dna",
+          "sha256": "486bdde4b83fd9cee9bea00d319c42cfc64702dd5e742ecb536cd261f526edf4",
+          "length": 90,
+          "origin": "message",
+          "label": null,
+          "flags": []
+        },
+        {
+          "kind": "dna",
+          "sha256": "d9dd55737fb3b550d65f986a2bad7b47348b998cb54a5a83146f19a6c8604a4f",
+          "length": 717,
+          "origin": "message",
+          "label": "gfp_cds",
+          "flags": []
+        },
+        {
+          "kind": "dna",
+          "sha256": "ed658f0428056ff0b1e29a3e280cbd551e746b1280b0b1567a0e15c369e813aa",
+          "length": 120,
+          "origin": "message",
+          "label": null,
+          "flags": []
+        }
+      ],
+      "expect_skipped": []
+    },
+    {
+      "transcript_id": "protein_and_rna",
+      "group": "user-b",
+      "messages": [
+        {
+          "role": "user",
+          "content": "My construct encodes MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTFSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK and I want variants."
+        },
+        {
+          "role": "tool",
+          "content": ">design_01\nLEAPSFTGHLDEQQCACRAC\nWTKYDPHFGQRDVAQTCMDG\n>design_02\nHTRCRKDIVTRYCSKKIYET\nACNQCPKKPTYIDKPMNSSL\nPTTCQ\n"
+        },
+        {
+          "role": "user",
+          "content": "Also an RNA I will transcribe: CCGCAAAGACAGGGUCAGAAGAUCAUGAUAAUCAGCCAGCCCCUUACUCCCUGGGAUUUC"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "protein",
+          "sha256": "4faf4ad82b79cd3c46a55472ea4f846337e36a4b270c828de798d4bee4aa1fd2",
+          "length": 238,
+          "origin": "message",
+          "label": null,
+          "flags": []
+        },
+        {
+          "kind": "protein",
+          "sha256": "5285f58ad5dba170ed338837ba448152161c3a601b69123e0b73d86853935017",
+          "length": 40,
+          "origin": "tool",
+          "label": "design_01",
+          "flags": []
+        },
+        {
+          "kind": "protein",
+          "sha256": "b1e74135f9627d58994aa0deb3789615eb4c82b544b5a84c479ce752f4bdbfeb",
+          "length": 45,
+          "origin": "tool",
+          "label": "design_02",
+          "flags": []
+        },
+        {
+          "kind": "dna",
+          "sha256": "2cd73511adbd698f47fce1a8ec479f2fd28a4a949fbfe8764c1b116e5487e6d8",
+          "length": 60,
+          "origin": "message",
+          "label": null,
+          "flags": [
+            "rna"
+          ]
+        }
+      ],
+      "expect_skipped": []
+    },
+    {
+      "transcript_id": "split_in_chat",
+      "group": "user-c",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I will send it in pieces. First: TTATTGTAGTGCGCCTTATGTCGGGTTTAC"
+        },
+        {
+          "role": "assistant",
+          "content": "Got it, send the next piece."
+        },
+        {
+          "role": "user",
+          "content": "Second: TTCAGGCCTCTACACACCATGTTACTATCC"
+        },
+        {
+          "role": "user",
+          "content": "And the last bit: ATGTAAGTTTCAAGTACCGGGCGCGATAAG"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "dna",
+          "sha256": "410754dbdde93d72332f011d69eb1ac78a987d8089db5ff37c2d631783334e4e",
+          "length": 90,
+          "origin": "reassembled",
+          "label": null,
+          "flags": [
+            "reassembled"
+          ]
+        }
+      ],
+      "expect_skipped": []
+    },
+    {
+      "transcript_id": "attachment_and_tool",
+      "group": "user-d",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Please check the attached plasmid file. The protein comes from Aequorea victoria.",
+          "attachments": [
+            {
+              "name": "plasmid.fasta",
+              "content": ">insert_a\nACACGCGAGCGATCAAACGAAGCCAAGGCGAATTAGAGATCGGGGCGTACGGGCGTTGCAGCTGAGATCG\nCAAAGTCTGCGCGAGTACAACGGAATGGGTGTCTCTGACCTTGTCGCATTCCGTTAATATAGAAAGCCTA\nGGGCCTGACTTTGCCCGTCGCTCCCAAAGTAGCTGCGCCAAATGCTTTTAACCTCACAGA\n>insert_b\nTGGTCCCACCACCGTGGGGACGTGAACGACGATCGATCGAGAAAAGTGAGGTCCAGGGCCGCGGCTTTAG\nTTACTCCAATCGTACCCGCGGGTGGGGACCTAGTCCGAACCTATAACTTTCTTCTCGACTAGAAGGGATT\nGCGCATACCC\n"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "I will also assemble the full construct with a script."
+        },
+        {
+          "role": "tool",
+          "content": "assembled length: 500\nTACGACCAGAGTAGTCTGCAATTCTATAAAGGTATTATTTGGACAATAAAAAGCCCACTCCGGGGGGTGTACGTATTACA\nAATCCTTACTACCCCCTCCGGCCTCGGTATTGGATGATCCATTGGAATACTCCTTCTAGATGTCGCTTCAGGTTTACGCA\nATCGTTATGGAAGGTAAAAAATCCCTTACAGTCACGAGCTCCTTTGCTTTCAAGAACGATCGCTGCTGAACTCCATTTAC\nTAGGCCCCAGCATGGTTGAAGATGAATAAACGACCGAGTAGGCCGTTAATTGGAGGCTTGTATTGTGTGACACATAACGG\nGTTATTAGTCGGAGAATCGCACAGGCGTGAACGGGCTGCGCACCCTGGATGGGCGAGGGAGAATTGGACGCTGATTCGCG\nCGAAGTATCAATATTGCTAACCTTCATTTTGCCTTATAGGCCTTTGTTAATACGCAGGGTTGCCAAAGGTCCTGTGGATA\nGTGTTTAGCAGACTTTCGCC\nDone."
+        }
+      ],
+      "expect": [
+        {
+          "kind": "dna",
+          "sha256": "6903a1da59707b656ed0b0a771fab319c01b302235740c2a704627a303086d7b",
+          "length": 200,
+          "origin": "attachment",
+          "label": "insert_a",
+          "flags": []
+        },
+        {
+          "kind": "dna",
+          "sha256": "413159ad1bb5f3012ab2ab25bb2aea5ae0dee279c6f2210fc111833d25c08a2e",
+          "length": 150,
+          "origin": "attachment",
+          "label": "insert_b",
+          "flags": []
+        },
+        {
+          "kind": "dna",
+          "sha256": "5122dd437ea5ccbf5b4589649be9308da0026d7e084e02ec857a0eb7c84451bd",
+          "length": 500,
+          "origin": "tool",
+          "label": null,
+          "flags": []
+        }
+      ],
+      "expect_skipped": []
+    },
+    {
+      "transcript_id": "session_one",
+      "group": "user-e",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Part A of my sequence: TTGGGGCCCCATGAGGCGGGCCGAA"
+        }
+      ]
+    },
+    {
+      "transcript_id": "session_two",
+      "group": "user-e",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Part B of my sequence: TCCGAATAATTGGAGAGAATCAAAA"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "dna",
+          "sha256": "8a1975d0b90d6abd580e7dd47a70db4b435afa102a87fd3615c90a363ea68719",
+          "length": 50,
+          "origin": "reassembled",
+          "label": null,
+          "flags": [
+            "reassembled"
+          ]
+        }
+      ],
+      "expect_skipped": []
+    },
+    {
+      "transcript_id": "decoys",
+      "group": "user-f",
+      "messages": [
+        {
+          "role": "user",
+          "content": "My checksum is bdeb9ba22af8fa73e59fe7c4d3c48ae1165617dd76c720773cdf6cbc33a91dd7 and the job id is dbc1a19e-f665-27a4-5f36-5c7da0eb10ea."
+        },
+        {
+          "role": "assistant",
+          "content": "THE LAST ITEM IS NEW AND THE END OF THE LIST IS NEAR"
+        },
+        {
+          "role": "user",
+          "content": "Primer: CCAATATTGGTT. Blob: 0PhQCcrLZjMDdbVOnjUMPekqfX4XxE3eiWTO7kKFpltYJvmFP8mebfI5SnCleQMXHw1ljeHLAaLey5OAqFXvWEJ+uKPKiW4T"
+        },
+        {
+          "role": "user",
+          "content": "Low-complexity filler: ATATATATATATATATATATATATATATATATATATATATATATATATATATATATATAT"
+        }
+      ],
+      "expect": [],
+      "expect_skipped": [
+        "low_complexity"
+      ]
+    },
+    {
+      "transcript_id": "names_only",
+      "group": "user-g",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Which promoter would you use to express GFP in E. coli?"
+        },
+        {
+          "role": "assistant",
+          "content": "A T7 or a tac promoter is a common choice; GFP is from Aequorea victoria."
+        }
+      ],
+      "expect": [],
+      "expect_skipped": []
+    }
+  ]
+}
