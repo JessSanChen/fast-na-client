@@ -1,0 +1,7 @@
+{
+  "_provenance": "SYNTHETIC. Reconstructed from describe_usage() in the example client (reference/jake); the raw old reply was not saved.",
+  "plan": "Basic",
+  "bases": [{"limit": 2000, "period": "per-request"}],
+  "sequences": [{"limit": 50, "used": 2, "period": "weekly", "reset_at": "2026-11-29T00:00:00+00:00"}],
+  "scans": []
+}

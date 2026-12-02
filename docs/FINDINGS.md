@@ -22,6 +22,11 @@ Test inputs are harmless only (back-translated GFP, seeded random DNA, a malform
 | 12 | 2026-12-02 | `openapi.json` has no `servers` entry. Swagger therefore calls `fastnacloud.com/health` (not `/scan/health`), which answers `301` to `https://www.fastnascanner.com/health`, a different site. |
 | 13 | 2026-12-02 | `OPTIONS /scan/health` returns `405` with `Allow: GET` and no CORS headers. Server-side callers are unaffected. |
 | 14 | 2026-12-02 | Patched docs: 429 may mean call frequency, account usage limits, or too many pending requests. New codes 502/503/504 cover back-end failures. |
+| 15 | 2026-12-02 | In progress is `GET /api/{id}` -> **HTTP 202** `{"request_id": ..., "status": "still processing file"}`. That status text is not in the documented list (`uploaded`, `complete`, `incomplete`, `not found`). It is the phrase Evan quotes. |
+| 16 | 2026-12-02 | One 300-base sequence completed 1.8-2.8 s after submit (3 runs). |
+| 17 | 2026-12-02 | Polling every 0.5 s from the moment of submit (3 runs): no transient 404, no 429, no `Retry-After`. Evan's transient-404 report is **not reproduced** at low load. |
+| 18 | 2026-12-02 | The `X-Service-Usage` header on submit is also in the new dict shape, and adds `bases.per-request.used` (300 for a 300-base request). |
+| 19 | 2026-12-02 | `DELETE` of our own finished request returned `204` (3 of 3). |
 
 ## Usage report format changed (2026-12-02)
 
@@ -31,9 +36,10 @@ Jake's example client worked on 2026-11-28 and its `usage` command now crashes w
   `{"limit", "period", "used", "reset_at"}` objects.
 - **After (observed):** each is a dict keyed by period, e.g. `"sequences": {"weekly": {"limit": 50, "used": 2, "reset_at": "..."}}`.
   Full copy: `docs/api-snapshots/2026-12-02/usage_new_format.json`.
-- **Probably also affects `scan`** (inferred, not verified): the client parses the `X-Service-Usage` response header with the same
-  function straight after submitting. If the header changed the same way, `scan` crashes after a successful submit and leaves an
-  orphaned request.
+- **`scan` is also broken (verified offline 2026-12-02):** the example client parses the `X-Service-Usage` header
+  of the submit reply with the same function. Feeding it the real new-shape header raises `TypeError: string indices
+  must be integers`. In his flow that happens after the submit succeeded and before the request id is stored, so the
+  scan is orphaned on the server and its sequences count against the weekly quota.
 - **Decision:** write our own client that tolerates schema changes, instead of patching Jake's. Mention to Jake in the email reply.
 
 ## Jake's client: design issues (from reading the code)
@@ -52,11 +58,10 @@ API calls is only text.
 ## Open questions
 
 - Plan limits: Basic allows 2,000 bases per request and 50 sequences per week. What plan does Evan's 25,000-base cap imply?
-- What do `incomplete` and `not found` mean exactly? Does `incomplete` mean still running or failed?
-- Evan reports transient 404s for scans still processing, and scans stuck "processing" for a long time. Not reproduced yet.
+- The documented status list omits `still processing file`, which is what an in-progress scan actually returns (HTTP 202). Please document it. What do `incomplete` and `not found` mean exactly, and when are they returned?
+- Evan reports transient 404s for scans still processing, and scans stuck "processing" for a long time. Not reproduced at low load (see 17). Probably needs concurrent load; ask before load-testing a shared service.
 - Is the rate limit per account, key or IP? Does polling count? Is there a `Retry-After` header?
 - Do results expire if never deleted? Do stored results count against any quota?
 - Can one account have several keys (per user or per agent), and can a key be rotated?
 - Minimum sequence length that can match? Are sequences shorter than the rule k-mer size ever flagged?
-- Is `X-Service-Usage` in the same new shape as `/api/usage`?
 - Swagger: add `/scan` as the server URL in `openapi.json`.

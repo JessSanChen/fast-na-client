@@ -8,14 +8,16 @@ Finally deletes its own request, then reads it once more to see what a deleted i
 Credentials come from FASTNA_USER_ID and FASTNA_API_KEY (never hardcoded).
 Usage: python3 probes/status_probe.py testdata/harmless_valid.fasta runs/2026-12-02/status_probe.jsonl
 """
+
 import json
 import os
 import sys
 import time
 import uuid
 
-import requests
-from Bio import SeqIO
+import httpx
+
+from fastna_client import read_fasta
 
 BASE = "https://fastnacloud.com/scan"
 MIN_GAP = 5.0
@@ -32,14 +34,20 @@ def call(log, label, method, path, **kwargs):
     if wait > 0:
         time.sleep(wait)
     t0 = time.monotonic()
-    response = requests.request(method, BASE + path, headers=HEADERS, timeout=30, **kwargs)
+    response = httpx.request(method, BASE + path, headers=HEADERS, timeout=30, **kwargs)
     _last_call = time.monotonic()
     try:
         body = response.json()
     except ValueError:
         body = response.text[:300]
-    entry = {"label": label, "t": round(t0, 2), "method": method, "path": path,
-             "http": response.status_code, "body": body}
+    entry = {
+        "label": label,
+        "t": round(t0, 2),
+        "method": method,
+        "path": path,
+        "http": response.status_code,
+        "body": body,
+    }
     log.write(json.dumps(entry) + "\n")
     log.flush()
     print(f"{label:<22} {method:<6} {path:<48} -> {response.status_code} {json.dumps(body)[:160]}")
@@ -47,7 +55,7 @@ def call(log, label, method, path, **kwargs):
 
 
 def main(fasta, log_path):
-    data = [{"id": r.id, "sequence": str(r.seq)} for r in SeqIO.parse(fasta, "fasta")]
+    data = [s.to_payload() for s in read_fasta(fasta)]
     with open(log_path, "a", encoding="utf8") as log:
         call(log, "unknown-id (control)", "GET", f"/api/{uuid.uuid4()}")
         submit = call(log, "submit", "POST", "/api/", json=data)
@@ -57,7 +65,11 @@ def main(fasta, log_path):
         seen = []
         while time.monotonic() - start < MAX_WAIT:
             poll = call(log, f"poll {len(seen) + 1}", "GET", f"/api/{request_id}")
-            body = poll.json() if poll.headers.get("content-type", "").startswith("application/json") else {}
+            body = (
+                poll.json()
+                if poll.headers.get("content-type", "").startswith("application/json")
+                else {}
+            )
             status = body.get("status") if isinstance(body, dict) else None
             seen.append((poll.status_code, status))
             if status == "complete":
