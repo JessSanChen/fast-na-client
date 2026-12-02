@@ -50,6 +50,7 @@ def call(log, label, method, path, **kwargs):
 def main(fasta, log_path, iterations):
     record = read_fasta(fasta)[-1]
     summary = []
+    os.makedirs(os.path.dirname(log_path) or ".", exist_ok=True)
     with open(log_path, "a", encoding="utf8") as log:
         for i in range(1, iterations + 1):
             payload = [{"id": f"early_probe_{i}", "sequence": record.sequence[:300]}]

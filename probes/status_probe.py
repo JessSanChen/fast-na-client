@@ -56,6 +56,7 @@ def call(log, label, method, path, **kwargs):
 
 def main(fasta, log_path):
     data = [s.to_payload() for s in read_fasta(fasta)]
+    os.makedirs(os.path.dirname(log_path) or ".", exist_ok=True)
     with open(log_path, "a", encoding="utf8") as log:
         call(log, "unknown-id (control)", "GET", f"/api/{uuid.uuid4()}")
         submit = call(log, "submit", "POST", "/api/", json=data)
