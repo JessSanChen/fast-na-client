@@ -5,13 +5,13 @@ import json
 import pytest
 
 from fastna_client import QuerySequence
+from fastna_client.testing import build_validators
 from tests.conftest import RECORDED, SEQ_A, SEQ_B, load_json
-from tests.schema_contract import build_validators
 
 
 @pytest.fixture(scope="module")
 def validators():
-    return build_validators(load_json(RECORDED / "openapi.json"))
+    return build_validators()
 
 
 def test_recorded_real_result_matches_schema(validators):

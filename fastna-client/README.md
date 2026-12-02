@@ -80,10 +80,12 @@ These came from our own runs with harmless test sequences. The raw replies are i
 python -m pytest
 ```
 
-Offline tests run against an in-memory fake of the API (virtual time, no network, about a second). The fake can inject
+Offline tests run against an in-memory fake of the API (virtual time, no network, about a second). The fake ships
+in the package as `fastna_client.testing` so code built on the client (such as the gateway) can use it too. It can inject
 the failures we have heard about: transient 404s, stuck scans, 429 with `Retry-After`, 5xx, and each usage shape.
 `tests/unit/test_contract.py` validates the fake's replies and the recorded real replies against the schemas in
-`docs/api-snapshots/.../openapi.json`, so the fake cannot drift from the documented format.
+the OpenAPI file recorded on 2026-12-02 (`src/fastna_client/testing/data/`), so the fake cannot drift from the
+documented format.
 
 Live tests call the real API, so they are off unless you opt in. They cost **one** sequence of weekly quota, and skip
 themselves if fewer than 10 sequences would remain:
@@ -105,11 +107,11 @@ All test sequences are harmless: back-translated GFP, or seeded random bases (`t
 | Path | What |
 |---|---|
 | `src/fastna_client/` | `client`, `transport` (spacing and retries), `models` (tolerant parsing), `errors`, `fasta`, `cli` |
-| `tests/` | `unit/`, `fakes/fake_fastna.py`, `live/`, `fixtures/` |
-| `docs/api-snapshots/` | recorded replies and the OpenAPI file, dated |
+| `src/fastna_client/testing/` | the in-memory fake server, schema validators and the recorded OpenAPI file |
+| `tests/` | `unit/`, `live/`, `fixtures/` |
+| `docs/api-snapshots/` | recorded replies, dated |
 | `probes/`, `testdata/` | experiments and harmless inputs |
 
-## Not included yet
+## Related
 
-A shared gateway (one process that holds the key, queues and combines calls, and keeps each agent's requests separate)
-built on this client is planned. No licence has been chosen yet.
+The shared gateway built on this client is the sibling folder `fastna-gateway`. No licence has been chosen yet.

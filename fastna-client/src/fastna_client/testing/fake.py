@@ -1,5 +1,8 @@
 """In-memory fake of the FAST-NA Cloud API for tests (no network, virtual time).
 
+Shipped inside the package (``fastna_client.testing``) so code built on the client, such as a gateway, can
+test against the same fake.
+
 Reply shapes follow what we OBSERVED against the real service (see docs/FINDINGS.md and
 docs/api-snapshots/). Behaviour we have not observed is marked ASSUMED and exists only so the client can
 be tested against the failure modes Evan reported. A contract test checks results against the official
@@ -67,6 +70,24 @@ class FakeFastNA:
             list[dict[str, str]]
         ] = []  # every accepted request body, kept after delete
         self._counter = 0
+
+    def new_client(self, **overrides):
+        """A FastNAClient wired to this fake and its virtual clock."""
+        from fastna_client.client import FastNAClient
+        from fastna_client.transport import RetryPolicy
+
+        options = {
+            "account_id": self.account_id,
+            "api_key": self.api_key,
+            "base_url": "https://fake.invalid/scan",
+            "min_interval": 5.0,
+            "retry": RetryPolicy(jitter=0.0),
+            "http_client": httpx.Client(transport=self.transport()),
+            "clock": self.clock.now,
+            "sleep": self.clock.sleep,
+        }
+        options.update(overrides)
+        return FastNAClient(**options)
 
     # -- helpers -------------------------------------------------------------------------------
     def transport(self) -> httpx.MockTransport:

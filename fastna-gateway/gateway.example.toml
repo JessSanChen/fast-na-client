@@ -1,0 +1,32 @@
+# Example configuration for fastna-gateway. Copy, edit, then: fastna-gateway serve --config gateway.toml
+# The real FAST-NA credentials are NOT set here: export FASTNA_USER_ID and FASTNA_API_KEY for the gateway process.
+
+[server]
+host = "127.0.0.1"   # use an internal interface; there is no TLS
+port = 8080
+prefix = "/scan"     # agents use http://HOST:8080/scan as their base URL, like https://fastnacloud.com/scan
+
+[auth]
+# Agents send one of these as x-api-key. Make them with `fastna-gateway token`, or set GATEWAY_TOKENS=a,b,c instead.
+tokens = []
+
+[upstream]
+url = "https://fastnacloud.com/scan"
+min_interval = 5.0              # seconds between calls to FAST-NA (documented limit)
+max_sequences_per_request = 20  # sequences combined into one FAST-NA request
+weekly_reserve = 10             # FAST-NA sequences the gateway will never spend
+scan_timeout = 300
+# archive_dir = "upstream-replies"   # keep every raw FAST-NA reply
+
+[limits]                         # per agent (the x-account-id an agent sends)
+max_sequences_per_request = 20
+# max_bases_per_request = 25000  # default: whatever the FAST-NA plan allows
+max_requests_per_agent = 20      # lifetime; counted even after results are deleted
+max_pending_per_agent = 1        # requests waiting at once
+
+[storage]
+db = "gateway.sqlite3"
+audit_log = "gateway-audit.jsonl"
+log_sequences = false            # true also writes sequence text to the audit log
+cache_ttl_seconds = 86400
+retention_seconds = 86400        # finished results nobody deleted are removed after this

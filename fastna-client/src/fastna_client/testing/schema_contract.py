@@ -9,13 +9,22 @@ from __future__ import annotations
 
 import copy
 import json
-
-from jsonschema import Draft202012Validator
-from referencing import Registry, Resource
-from referencing.jsonschema import DRAFT202012
+from importlib import resources
 
 
-def build_validators(openapi: dict) -> dict[str, Draft202012Validator]:
+def load_openapi() -> dict:
+    """The OpenAPI file recorded from the live service on 2026-12-02 (packaged with the client)."""
+    data = resources.files("fastna_client.testing") / "data" / "openapi_2026-12-02.json"
+    return json.loads(data.read_text(encoding="utf8"))
+
+
+def build_validators(openapi: dict | None = None) -> dict:
+    """Validators keyed "request" (a GET /api/{id} reply) and "results". Needs the optional jsonschema package."""
+    from jsonschema import Draft202012Validator
+    from referencing import Registry, Resource
+    from referencing.jsonschema import DRAFT202012
+
+    openapi = openapi or load_openapi()
     schemas = openapi["components"]["schemas"]
     rewrites = {
         "Results": ("#/components/schemas/Results/$definitions/", "#/$definitions/"),

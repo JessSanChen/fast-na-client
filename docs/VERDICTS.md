@@ -1,6 +1,6 @@
 # What the screening tools can say about one sequence
 
-Executable version: `src/seqscreen/verdicts.py` (tested in `tests/unit/test_verdicts.py`).
+Executable version: `seqscreen/src/seqscreen/verdicts.py` (tested in `seqscreen/tests/unit/test_verdicts.py`).
 FAST-NA rows are **observed** unless marked; commec rows are read from the v2.1.0 source (`commec/config/result.py`) and have
 **not been run** by us yet.
 

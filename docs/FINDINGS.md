@@ -27,6 +27,7 @@ Test inputs are harmless only (back-translated GFP, seeded random DNA, a malform
 | 17 | 2026-12-02 | Polling every 0.5 s from the moment of submit (3 runs): no transient 404, no 429, no `Retry-After`. Evan's transient-404 report is **not reproduced** at low load. |
 | 18 | 2026-12-02 | The `X-Service-Usage` header on submit is also in the new dict shape, and adds `bases.per-request.used` (300 for a 300-base request). |
 | 19 | 2026-12-02 | `DELETE` of our own finished request returned `204` (3 of 3). |
+| 20 | 2026-12-02 | The rule set and software changed between 2026-11-28 and 2026-12-02: `manifest-20260702.txt` / 4.10.1 became `manifest-20261006.txt` / 4.11. Cached verdicts should be tied to the rule set. |
 
 ## Usage report format changed (2026-12-02)
 
@@ -35,7 +36,7 @@ Jake's example client worked on 2026-11-28 and its `usage` command now crashes w
 - **Before (inferred from `describe_usage` in his client; raw JSON not saved):** `bases`, `sequences` and `scans` were lists of
   `{"limit", "period", "used", "reset_at"}` objects.
 - **After (observed):** each is a dict keyed by period, e.g. `"sequences": {"weekly": {"limit": 50, "used": 2, "reset_at": "..."}}`.
-  Full copy: `docs/api-snapshots/2026-12-02/usage_new_format.json`.
+  Full copy: `fastna-client/docs/api-snapshots/2026-12-02/usage_new_format.json`.
 - **`scan` is also broken (verified offline 2026-12-02):** the example client parses the `X-Service-Usage` header
   of the submit reply with the same function. Feeding it the real new-shape header raises `TypeError: string indices
   must be integers`. In his flow that happens after the submit succeeded and before the request id is stored, so the

@@ -1,7 +1,7 @@
 # Provisional design choices to raise with mentors
 
 Every rule below is a first guess, written down so it can be changed. All thresholds live in `Rules`
-(`src/seqscreen/extract.py`) or in the adapters.
+(`seqscreen/src/seqscreen/extract.py`) or in the adapters.
 
 | # | Choice now | Why | Question |
 |---|---|---|---|
