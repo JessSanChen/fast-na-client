@@ -3,7 +3,6 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-
 from fastna_client.testing import FakeFastNA
 
 REPO = Path(__file__).resolve().parents[1]  # the seqscreen folder

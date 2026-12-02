@@ -1,8 +1,8 @@
 import json
 
 import pytest
-
 from fastna_client import QuerySequence
+
 from seqscreen import (
     Outcome,
     Reason,
